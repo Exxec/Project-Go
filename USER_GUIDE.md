@@ -618,6 +618,38 @@ applies only to a string whose whole old text equals the term source. A file an 
 report and its `.txt` count summary hold identities and SHA-256 digests only, never source or translated text, so they
 are safe to share; neither may already exist.
 
+### Checking translations across versions and mods
+
+```text
+ssmt-cli check-translations PROJECT... --report CHECK.json [--previous OLD_PROJECT]... [--glossary GLOSSARY.json] [--exceptions EXCEPTIONS.json]
+```
+
+Give one project per mod. The command changes nothing and ends with 0 (nothing found), 1 (something found) or 2 (could not
+check, for example a project without a single translation). The report holds the texts themselves.
+
+| Finding | Meaning |
+|---|---|
+| `STALE` | the source text changed since `--previous` and the translation did not |
+| `TRANSLATION_LOST` | the source text is unchanged and was translated before; now the translation is missing |
+| `APPROVED_TEXT_CHANGED` | the source text is unchanged and its approved translation is another text now |
+| `BROKEN_PLACEHOLDER` | placeholders, `$tokens`, markers, line breaks or dialogue option ids differ from the source |
+| `GLOSSARY_TERM` | a glossary term is in the source and its translation is not in the text |
+| `GLOSSARY_OVERRIDE` | the mod's own glossary translates a term of the shared one differently |
+| `TERM_DIFFERS` | the same source text is worded differently, in one mod or in two; named at the rarer wording |
+| `TOO_LONG` | a line in a short field (names, roles, manufacturers) is over a quarter longer than the longest the game ships there |
+| `UNUSED_EXCEPTION` | an exception that matches nothing any more |
+
+Without `--previous` for a mod, the summary says that stale texts were not looked for there. `TOO_LONG` compares with what the
+game's own files hold (`ui-limits.json`, measured on 0.98.5a-RC10); it does not prove that the text is cut off on screen.
+Glossary terms are searched as plain text, so a common word in a glossary can be reported where a sentence rightly says it another way.
+
+A difference you want to keep goes into the exceptions file, with a reason. It holds for that one translation only:
+
+```json
+{"schemaVersion": 1, "exceptions": [{"check": "TERM_DIFFERS", "mod": "MOD_ID", "file": "data/hulls/ship_data.csv",
+  "key": "KEY_FROM_THE_REPORT", "translation": "Overlord", "reason": "the mod's own name for them"}]}
+```
+
 ### Exporting a BridgeForge gene's strings (P9, BridgeForge 94.G2)
 
 ```text

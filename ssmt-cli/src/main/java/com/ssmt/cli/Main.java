@@ -34,6 +34,7 @@ import picocli.CommandLine.IVersionProvider;
             ProjectCommand.class,
             RecoverDraftsCommand.class,
             StringDiffCommand.class,
+            CheckTranslationsCommand.class,
             GeneStringsCommand.class,
             GeneCarryCommand.class
         }

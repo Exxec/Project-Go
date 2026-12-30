@@ -1,0 +1,26 @@
+{
+  "limits_version": "ui-1",
+  "evidence": "Longest line the game itself ships in each short field, in characters. Measured 2026-12-30 on Starsector 0.98.5a-RC10 (data/**/*.csv of the core, comment rows left out). The game publishes no limit for these fields: a longer text is not proven to be cut off, it is longer than anything the field is known to show.",
+  "tolerance": 1.25,
+  "fields": [
+    {"file": "data/campaign/commodities.csv", "column": "name", "longest": 21},
+    {"file": "data/campaign/industries.csv", "column": "name", "longest": 27},
+    {"file": "data/campaign/market_conditions.csv", "column": "name", "longest": 27},
+    {"file": "data/campaign/special_items.csv", "column": "name", "longest": 33},
+    {"file": "data/campaign/submarkets.csv", "column": "name", "longest": 13},
+    {"file": "data/characters/skills/skill_data.csv", "column": "name", "longest": 23},
+    {"file": "data/hullmods/hull_mods.csv", "column": "name", "longest": 30},
+    {"file": "data/hullmods/hull_mods.csv", "column": "short", "longest": 86},
+    {"file": "data/hullmods/hull_mods.csv", "column": "tech/manufacturer", "longest": 17},
+    {"file": "data/hulls/ship_data.csv", "column": "designation", "longest": 28},
+    {"file": "data/hulls/ship_data.csv", "column": "name", "longest": 16},
+    {"file": "data/hulls/ship_data.csv", "column": "tech/manufacturer", "longest": 17},
+    {"file": "data/hulls/wing_data.csv", "column": "role desc", "longest": 17},
+    {"file": "data/shipsystems/ship_systems.csv", "column": "name", "longest": 29},
+    {"file": "data/weapons/weapon_data.csv", "column": "name", "longest": 39},
+    {"file": "data/weapons/weapon_data.csv", "column": "primaryRoleStr", "longest": 27},
+    {"file": "data/weapons/weapon_data.csv", "column": "speedStr", "longest": 14},
+    {"file": "data/weapons/weapon_data.csv", "column": "tech/manufacturer", "longest": 17},
+    {"file": "data/weapons/weapon_data.csv", "column": "trackingStr", "longest": 9}
+  ]
+}
