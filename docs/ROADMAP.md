@@ -867,6 +867,16 @@ codec/build/lineage responsibilities. Public API and behavior are preserved. Ful
 2 existing skips; all 16 GUI checklist rows unchanged. Checkstyle, SpotBugs, launcher and native Unicode checks pass.
 See [the G1 audit](REFACTOR_G1_AUDIT.md). Merged as PR #11 (2026-10-23, `33f6b32`); existing owner, live-game and release gates stay open.
 
+## Translation check across versions and mods (BridgeForge ROADMAP-3 110.3)
+
+Built 2026-12-30: `check-translations` (`TranslationCheckService`) finds stale, lost and replaced translations against the previous
+version, broken placeholders and option ids, terms that differ from a shared glossary or between mods, and lines too long for
+short fields, with documented exceptions. Tried on four real translations (Nightcross, Blackrock and Erexeus read; Mirfak's document
+is refused by the schema check): 2,815 texts. That run removed two sources of noise (Windows line endings, capitals) and
+found a dialogue option id a translation had changed. Applying and importing a translation accepted that when a cell holds only one
+option; both refuse it now, as BridgeForge does since its 104.68.
+Tests: `TranslationCheckServiceTest`, `CheckTranslationsCommandTest`.
+
 ## P9 — genome track: export and carry a gene's strings (BridgeForge 94.G2, 94.G4; approved 2026-11-17)
 
 Status: approved by the owner 2026-11-17 ("all approved"). P9.1 (pin the gene contract; export a gene's strings) is done

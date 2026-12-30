@@ -266,6 +266,9 @@ public final class AiTranslationExchangeService {
                     if (resolved == null) {
                         throw invalid("PROTECTED_SYNTAX", id, "BridgeForge protected placeholders differ at " + id);
                     }
+                    if (!BridgeForgePlaceholders.optionsPreserved(entry.key(), entry.originalText(), resolved)) {
+                        throw invalid("PROTECTED_SYNTAX", id, "Dialogue option ids differ at " + id);
+                    }
                     translation = resolved;
                 }
                 var issues = entry.key().startsWith("bf:") ? java.util.List.<com.ssmt.validation.ValidationIssue>of()
