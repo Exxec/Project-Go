@@ -873,8 +873,8 @@ Built 2026-12-30: `check-translations` (`TranslationCheckService`) finds stale, 
 version, broken placeholders and option ids, terms that differ from a shared glossary or between mods, and lines too long for
 short fields, with documented exceptions. Tried on four real translations (Nightcross, Blackrock and Erexeus read; Mirfak's document
 is refused by the schema check): 2,815 texts. That run removed two sources of noise (Windows line endings, capitals) and
-found a dialogue option id a translation had changed. **Open:** applying a translation still accepts a changed id when a cell holds
-only one option (`BridgeForgePlaceholders.optionIds` needs a `|`); BridgeForge has the same gap, so both change together.
+found a dialogue option id a translation had changed. Applying and importing a translation accepted that when a cell holds only one
+option; both refuse it now, as BridgeForge does since its 104.68.
 Tests: `TranslationCheckServiceTest`, `CheckTranslationsCommandTest`.
 
 ## P9 — genome track: export and carry a gene's strings (BridgeForge 94.G2, 94.G4; approved 2026-11-17)

@@ -15,7 +15,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
-import java.util.regex.Pattern;
 
 /**
  * Checks the translations of one or more mods at once: against the previous version of each mod, against a shared
@@ -103,7 +102,6 @@ public final class TranslationCheckService {
 
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final int SHORTEST_TERM = 2;
-    private static final Pattern OPTION = Pattern.compile("(?:^|[\\n|])\\s*((?:\\d+:)?\\$?[A-Za-z_][A-Za-z0-9_.]*)\\s*:");
     private final UiLengthLimits limits;
 
     /** Uses the measured limits shipped with the program. */
@@ -247,18 +245,11 @@ public final class TranslationCheckService {
         String translation = comparable(unit.translation());
         new TranslationValidator().validate(source, translation).forEach(issue ->
                 findings.add(unit.finding(Check.BROKEN_PLACEHOLDER, issue.message())));
-        boolean options = unit.column().equals("options")
-                ? optionIds(source).equals(optionIds(translation))
-                : BridgeForgePlaceholders.optionsPreserved(source, translation);
-        if (!options) {
+        if (!BridgeForgePlaceholders.optionsPreserved(unit.key(), source, translation)) {
             findings.add(unit.finding(Check.BROKEN_PLACEHOLDER, "dialogue option ids differ: source="
-                    + optionIds(source) + ", target=" + optionIds(translation)));
+                    + BridgeForgePlaceholders.cellOptionIds(source) + ", target="
+                    + BridgeForgePlaceholders.cellOptionIds(translation)));
         }
-    }
-
-    /** The ids of a dialogue's options, one per line or per {@code |}; one option alone counts too. */
-    private static List<String> optionIds(String text) {
-        return OPTION.matcher(text).results().map(match -> match.group(1)).toList();
     }
 
     /** Longest terms first: a term inside a longer one that is there is not asked for on its own. */

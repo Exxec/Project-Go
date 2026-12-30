@@ -38,6 +38,23 @@ final class BridgeForgePlaceholders {
         return expected == null || expected.equals(optionIds(target));
     }
 
+    private static final Pattern CELL_OPTION =
+            Pattern.compile("(?:^|[\\n|])\\s*((?:\\d+:)?\\$?[A-Za-z_][A-Za-z0-9_.]*)\\s*:");
+
+    /** The ids in an options cell, one option per line or per {@code |}; a single option counts too. */
+    static List<String> cellOptionIds(String text) {
+        return CELL_OPTION.matcher(text).results().map(match -> match.group(1)).toList();
+    }
+
+    /**
+     * As {@link #optionsPreserved(String, String)}; in an {@code options} column (the unit's key ends with it) every option
+     * keeps its id, also when it is the only one. BridgeForge holds its translations to the same rule (104.68).
+     */
+    static boolean optionsPreserved(String key, String source, String target) {
+        return optionsPreserved(source, target)
+                && (!key.endsWith(":options") || cellOptionIds(source).equals(cellOptionIds(target)));
+    }
+
     static Map<String, Integer> tokens(String text) {
         Map<String, Integer> result = new HashMap<>();
         var matcher = Pattern.compile(FORMAT.pattern() + "|" + VARIABLE.pattern()).matcher(text);

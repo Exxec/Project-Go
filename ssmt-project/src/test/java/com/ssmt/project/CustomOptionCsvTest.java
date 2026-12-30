@@ -1,6 +1,7 @@
 package com.ssmt.project;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -64,6 +65,40 @@ class CustomOptionCsvTest {
             assertThat(report.path("problems").toString()).contains("differ");
             assertThat(report.path("leftover").path("by_reason").path("REJECTED").asInt()).isEqualTo(1);
         }
+    }
+
+    @Test void aSingleOptionKeepsItsIdInApplyAndImport() throws Exception {
+        Path mod = temporary.resolve("single");
+        Files.createDirectories(mod.resolve("data/campaign"));
+        Files.writeString(mod.resolve("mod_info.json"), "{\"id\":\"opt\",\"name\":\"Opt\",\"version\":\"1\"}");
+        Files.writeString(mod.resolve(FILE), "id,text,options\nd1,你好,na_ask:问\n");
+        assertThat(problems(mod, "na_ask:Ask: now?", "good")).isEmpty();
+        assertThat(problems(mod, "ask:Ask", "bad").toString()).contains("option syntax differs");
+
+        var project = new LocalizationProjectService().createUsingBridgeForge(mod, "p", "P");
+        var exchange = new AiTranslationExchangeService();
+        Path request = temporary.resolve("req.json");
+        exchange.exportPackage(request, project, "Opt", "zh", "en");
+        var mapper = new com.fasterxml.jackson.databind.ObjectMapper();
+        for (String option : new String[] {"na_ask:Ask", "ask:Ask"}) {
+            var document = mapper.readTree(request.toFile());
+            document.path("entries").forEach(entry -> ((ObjectNode) entry).put("translation",
+                    entry.path("source").asText().startsWith("na_ask") ? option : "Hello"));
+            Path response = temporary.resolve("response.json");
+            mapper.writeValue(response.toFile(), document);
+            if (option.startsWith("na_")) {
+                assertThat(exchange.importResponse(response, project, null).project().entries())
+                        .extracting(ProjectEntry::translatedText).contains(option);
+            } else {
+                assertThatThrownBy(() -> exchange.importResponse(response, project, null))
+                        .hasMessageContaining("option ids differ");
+            }
+        }
+    }
+
+    private JsonNode problems(Path mod, String option, String out) throws Exception {
+        return new BridgeForgeTranslationApply().apply(mod, translate(mod, "Hello", option), temporary.resolve(out), false)
+                .path("problems");
     }
 
     @Test void refusesATextCellThatDropsTheVariableOrFormatSlot() throws Exception {
