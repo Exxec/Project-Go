@@ -1,6 +1,6 @@
 # Sister repository interoperability design (2026-09-27)
 
-Status: proposed. Project Go remains the localization authority and owns its Java extractors. Other tools consume explicit, versioned evidence files; no source archive or mod tree is edited.
+Status: implemented 2026-09-27 (H3 contract check 2026-10-22); acceptance on a real published release is open. Project Go remains the localization authority and owns its Java extractors. Other tools consume explicit, versioned evidence files; no source archive or mod tree is edited.
 
 ## Localization coverage export for BridgeForge
 

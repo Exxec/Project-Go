@@ -1,6 +1,6 @@
 # Project Go Personal-Use Guide
 
-`Last updated: 2026-10-08 (normal review and installation enhancements)`
+`Last updated: 2027-01-01 (finished features, button names and command list)`
 
 ## What this build is
 
@@ -68,7 +68,7 @@ the approval rules do not approve the retained wording.
 When some of the mod's files cannot be read, the program still opens the mod and translates the rest. The status area lists each
 file with its error under "PARTIAL", and a checkbox asks you to accept that those files stay untranslated; installing is
 disabled until you tick it. After installing, "Output quality" shows the remaining Chinese text with a reason per item
-(`UNSUPPORTED_TYPE`, `UNREADABLE`, `UNTRANSLATED`, `REJECTED`). On the command line use `project create --accept-unreadable`
+(`UNSUPPORTED_TYPE`, `UNREADABLE`, `PROTECTED_IDENTIFIER`, `UNTRANSLATED`, `REJECTED`). On the command line use `project create --accept-unreadable`
 and `translate check --accept-unreadable --json report.json`; `translate restore <mod> [timestamp]` returns an in-place
 translated working copy to its pre-apply snapshot.
 
@@ -194,9 +194,9 @@ enable the source and translated copies together.
 | Save Restore Point | Saves an explicit point you can safely return to before trying a large edit or AI import. |
 | Undo to Restore Point | Restores the last explicit restore point. This replaces the open project document, so use it only when you want to discard later edits. |
 | Refresh Project | Compares the project with an updated source mod and shows unchanged, changed, added, removed, and conflicted entries before replacement. |
-| Refresh with Translation Memory | Adds translation-memory suggestions to refresh results. Suggestions are never applied automatically. |
-| Open Translation Memory | Opens and integrity-checks an existing SQLite `.db`/`.sqlite` catalog and remembers it for later GUI sessions. |
-| Compare / Merge Catalog | Compares another database with the active catalog before writing. Missing entries and strictly higher-confidence provenance can be merged; equal/lower-confidence disagreements remain reported conflicts. |
+| Refresh with Master Library | Adds translation-memory suggestions to refresh results. Suggestions are never applied automatically. |
+| Open Master Library | Opens and integrity-checks an existing SQLite `.db`/`.sqlite` catalog and remembers it for later GUI sessions. |
+| Compare / Merge Master Library | Compares another database with the active catalog before writing. Missing entries and strictly higher-confidence provenance can be merged; equal/lower-confidence disagreements remain reported conflicts. |
 | Export for Online AI | Writes every project entry to an ID-keyed JSON document with source text, context, existing provenance, and strict output instructions. Ship CSV names and SHIP descriptions include shared context matched by exact ship ID, including across export parts. |
 | Import AI Response | Validates a complete AI response, then imports reviewable drafts or explicitly bulk-approves every validated result. It can also update the patch name and translation memory. |
 | Make My Personal Copy | Validates entries and transactionally creates a pristine source backup plus a translated copy for your own use. A failure restores prior outputs and does not modify the source. The copy includes `Project Go Changes.csv`, a simple record of every source file, key, status, and translation. |
@@ -241,7 +241,7 @@ offline. Argos remains the preferred default; TranslateLocally uses
 The CLI equivalent is:
 
 ```text
-ssmt translate-project project.ssmt.json --source-language zh --target-language en --mode SMART_DEFAULT --preferred-local ARGOS --maximum-batch-size 32
+ssmt-cli translate-project project.ssmt.json --source-language zh --target-language en --mode SMART_DEFAULT --preferred-local ARGOS --maximum-batch-size 32
 ```
 
 Optional retained lineage is written beside the project as schema-v2 JSON.
@@ -368,7 +368,7 @@ model. TranslateLocally also needs the installed model ID shown by
 Run one glossary-first draft like this (quote paths containing spaces):
 
 ```text
-ssmt offline-translate "你好，舰长" --source-language zh --target-language en --argos path/to/argos-translate --translate-locally path/to/translateLocally
+ssmt-cli offline-translate "你好，舰长" --source-language zh --target-language en --argos path/to/argos-translate --translate-locally path/to/translateLocally
 ```
 
 Argos uses CPU by default. Add `--argos-device AUTO` to let Argos/CTranslate2
@@ -396,9 +396,9 @@ The current providers run sequentially as one-shot processes. This means two
 large local models are not loaded simultaneously and each inactive model is
 unloaded when its process exits. Cancelling the translation interrupts and
 terminates an active provider process and is honored between provider stages.
-Cancellation between multiple future batches is scheduled with the future
-multi-item batch coordinator; the current command translates one item at a
-time.
+`offline-translate` translates one item and never calls AI. `translate-project`
+and **Translate Blank Entries** work in batches and can be cancelled between
+them (see "Bounded project translation").
 
 Pipeline safety is strict: machine drafts are never automatically accepted;
 human edits cannot be replaced by lower-trust automation; source mods are never
@@ -409,7 +409,7 @@ models implicitly. Exact duplicate requests reuse a bounded session draft, and
 accepted exact translations stop at the glossary/TM unless you deliberately
 request a revision.
 
-Planned routing modes are deliberately simple:
+The routing modes for project translation are deliberately simple:
 
 - **Local Only:** trusted reuse, one selected local provider, then review.
 - **Smart Default:** the same path, with AI only for entries whose observable
@@ -418,11 +418,11 @@ Planned routing modes are deliberately simple:
   while preserving the same validation and review gates.
 
 Routing scores are not translation-quality scores: `0–2` uses the local draft,
-`3–4` queues optional AI review, and `5+` permits AI only when enabled. The
-project-level mode/router UI and final AI call are roadmap work, not active
-behavior yet.
+`3–4` calls AI only in AI Assisted, and `5+` calls it in Smart Default too. AI is
+called only when you have configured it.
 
-SSMT checks for one unambiguous approved exact match. On a miss it runs Argos.
+`offline-translate` checks for one unambiguous approved exact match. On a miss it
+runs Argos.
 High-confidence Argos output stops there; failed, difficult, uncertain, or
 structurally unsafe output advances to an independent TranslateLocally
 translation of the original source. Output identifies the selected provider,
@@ -431,10 +431,10 @@ with `--approve` only after reviewing the result; that explicit action saves it
 to the glossary/translation memory as a human-approved entry. A future request
 for the same source/language pair then stops at the glossary.
 
-ADR-043's remaining extension will advance unresolved local candidates to a
-configured AI adjudicator with both candidates and the project's terminology,
-context, and explicit style brief. That final-AI stage is roadmap work, not
-part of the current command yet.
+`translate-project` and **Translate Blank Entries** can go one step further: when
+the mode and score allow it, the configured AI receives the local candidates with
+the project's terminology, context, and style brief. Its answer is a draft too.
+If no local provider works, those modes ask the configured AI directly.
 
 When that final stage runs, its prompt is structured rather than conversational:
 
@@ -513,8 +513,8 @@ The default shared catalog is:
 %LOCALAPPDATA%\Project Go\project-go-catalog.db
 ```
 
-Use **Open Translation Memory** to switch to an existing catalog. Use
-**Compare / Merge Catalog** to select an older or secondary database. SSMT
+Use **Open Master Library** to switch to an existing catalog. Use
+**Compare / Merge Master Library** to select an older or secondary database. SSMT
 first reports additions, higher-confidence upgrades, identical entries, and
 conflicts. It changes nothing until you approve. Conflicts are never
 overwritten automatically.
@@ -526,6 +526,11 @@ For a short first-run walkthrough, see `BEGINNERS_GUIDE.md`.
 The CLI distribution requires JDK 25 and is mainly intended for automation:
 
 ```text
+ssmt-cli translation load MOD [--adopt-legacy OLD.ssmt.json | --start-fresh]
+ssmt-cli translation legacy MOD
+ssmt-cli translation export MOD REQUEST.json
+ssmt-cli translation import MOD RESPONSE.json
+ssmt-cli translation build MOD DESTINATION
 ssmt-cli scan MODS_DIRECTORY
 ssmt-cli extract MOD_DIRECTORY
 ssmt-cli extract MOD_DIRECTORY --suggest-csv-schema DRAFT.json
@@ -544,6 +549,22 @@ ssmt-cli project coverage PROJECT
 ssmt-cli project import-ai-response PROJECT RESPONSE.json
 ssmt-cli project import-ai-response PROJECT RESPONSE.json --tm MEMORY --approve
 ssmt-cli project import-ai-response PROJECT RESPONSE.json --tm MEMORY --approve-by-rules
+ssmt-cli project carry-forward --from OLD_PROJECT --to NEW_PROJECT --out CARRIED_PROJECT [--report REPORT.json]
+ssmt-cli offline-translate "SOURCE TEXT" --source-language zh --target-language en
+ssmt-cli translate-project PROJECT [--mode SMART_DEFAULT]
+ssmt-cli recover-drafts plan|export --packet DIRECTORY --workspace DIRECTORY
+ssmt-cli recover-drafts import BATCH --packet DIRECTORY --workspace DIRECTORY
+ssmt-cli recover-drafts status --workspace DIRECTORY
+ssmt-cli string-diff OLD_ROOT NEW_ROOT --report REPORT.json [--pack PROJECT] [--glossary GLOSSARY.json]
+ssmt-cli check-translations PROJECT... --report CHECK.json
+ssmt-cli gene-strings GENE_OR_PROOF_FOLDER MOD_ROOT --out STRINGS.json
+ssmt-cli gene-carry GENE_OR_PROOF_FOLDER GENE_STRINGS.json HOST_ROOT --report REPORT.json
+ssmt-cli translate export MOD --out DOCUMENT.json
+ssmt-cli translate import DOCUMENT.json [--out COPY.json]
+ssmt-cli translate prefill MOD --document DOCUMENT.json --out FILLED.json [--record FILE] [--reference ENGLISH_MOD]
+ssmt-cli translate compare MOD --reference BRIDGEFORGE_EXPORT.json --out COMPARISON.json
+ssmt-cli translate apply MOD --document DOCUMENT.json --out TRANSLATED_MOD
+ssmt-cli translate apply WORKING_COPY --document DOCUMENT.json --in-place
 ssmt-cli translate check MOD [--accept-unreadable] [--json REPORT.json]
 ssmt-cli translate restore MOD [TIMESTAMP]
 ssmt-cli translate bytecode-audit MOD --out PROPOSAL.tsv [--json REPORT.json]
@@ -557,7 +578,27 @@ ssmt-cli tm import DATABASE json INPUT
 ssmt-cli tm import DATABASE csv INPUT
 ssmt-cli tm backup DATABASE BACKUP
 ssmt-cli tm integrity DATABASE
+ssmt-cli storage preview|clean [--older-than-days 30]
 ```
+
+These check evidence for a finished copy or a release; `--template` prints an
+empty record to fill in:
+
+```text
+ssmt-cli assess MOD_OR_ZIP [--json] [--coverage [--coverage-manifest FILE]]
+ssmt-cli assurance LEDGER --candidate DIR
+ssmt-cli assurance --template --candidate DIR
+ssmt-cli build-evidence EVIDENCE.json|--template --candidate DIR
+ssmt-cli runtime-evidence EVIDENCE.json|--template --candidate DIR
+ssmt-cli attempt-feedback FEEDBACK.json|--template --candidate DIR
+ssmt-cli finalize-evidence --candidate DIR --package ZIP --ledger LEDGER --feedback FEEDBACK.json --output REPORT.json
+ssmt-cli release-chain --source-record FILE --archive FILE [--downloaded-asset FILE]
+ssmt-cli review-inbox list
+ssmt-cli review-inbox record --row N --status PASS|FAIL|NOT_TESTED [--note TEXT]
+```
+
+`ssmt-cli COMMAND --help` lists the options of most commands; the others print
+theirs when run without arguments.
 
 `recover-drafts plan|export|import|status` recovers missing review drafts in resumable batches keyed by unit id and
 source digest; see `docs/NON_LIVE_ROADMAP_FOLLOWUP.md`.
@@ -740,14 +781,15 @@ translation is approved. `--report` must not exist and must not be inside the ho
 - `translate check MOD` lists the Chinese text still left in a translated working
   copy. It exits 2 while anything is left, or while some inputs were unreadable
   unless `--accept-unreadable` is given. `--json REPORT.json` writes every leftover
-  with its reason (`UNSUPPORTED_TYPE`, `UNREADABLE`, `UNTRANSLATED`, `REJECTED`).
+  with its reason (`UNSUPPORTED_TYPE`, `UNREADABLE`, `PROTECTED_IDENTIFIER`,
+  `UNTRANSLATED`, `REJECTED`).
 - `translate apply --in-place` first copies the files it will change to
   `MOD/.ssmt-backup/<timestamp>/` with a SHA-256 manifest and writes each file
   atomically. `translate restore MOD` lists the snapshots; `translate restore MOD
   TIMESTAMP` puts the files back and verifies the hashes.
 - `translate glossary MOD --out PROPOSAL.json` writes approved and proposed
-  glossary terms (see Glossary below); `translate glossary-approve FILE --term
-  SOURCE=TARGET` records approvals in a per-mod or global glossary file.
+  glossary terms (see the approved glossary terms above); `translate glossary-approve
+  FILE --term SOURCE=TARGET` records approvals in a per-mod or global glossary file.
 - `translate bytecode-audit MOD --out PROPOSAL.tsv` reads the mod's class files
   (never runs them) and proposes a [bytecode allowlist](BYTECODE_ALLOWLIST.md).
   The output file must not already exist.
@@ -766,14 +808,14 @@ translation is approved. `--report` must not exist and must not be inside the ho
   triage shows no FATAL or MOD-ERROR, no JVM crash and a `PASS` verdict (these signs
   give `FAIL`), and `CAMPAIGN` is `PASS` when `campaign_load` is true as well.
   `SAVE_RELOAD` stays `NOT_TESTED`: the record says a save finished, not that it was
-  reloaded. Project Go's runtime capture also needs the Java version and the process
-  exit code, which BridgeForge's record does not carry yet (it has the Java
-  executable and the core baseline hash); until it does, every gate stays
-  `NOT_TESTED` and the reason names what is missing. Older records without a
-  manifest never count.
+  reloaded. Project Go also needs `manifest.java_version` and `process_exit_code`.
+  BridgeForge records both since 2026-11-22 when the run's exit is observed
+  (`probe-group live --natural-exit`, `record --observe-exit`); a record without
+  them leaves every gate `NOT_TESTED` and the reason names what is missing. Older
+  records without a manifest never count.
 
-On Windows, use the GUI file choosers for paths containing non-ASCII characters
-until the native PowerShell/batch argument-boundary limitation is resolved.
+On Windows, start the CLI with `ssmt-cli.bat` and keep `ssmt-cli.ps1` beside it;
+paths with non-ASCII characters then work.
 
 ## What testers should report
 

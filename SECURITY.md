@@ -14,7 +14,9 @@ content or credentials.
 ## Supported Boundary
 
 SSMT parses untrusted data but does not execute mod classes. Source mods are
-read-only. Generated patches contain localization artifacts only.
+read-only, except a working copy you select with `translate apply --in-place`.
+Generated copies contain the whole original mod (assets and code) with translated
+text; they are for personal use.
 
 Credentials are accepted through environment-variable references. Diagnostic
 exports omit translation content and redact path- and secret-like values.

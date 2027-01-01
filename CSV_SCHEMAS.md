@@ -43,10 +43,10 @@ columns yourself, immediately, without waiting for that. It does not weaken
 or replace the standard schemas — a path already covered by a standard
 schema cannot also appear in an opt-in catalog.
 
-Use the GUI's **Create with CSV Schema** action or the CLI:
+Use the GUI's **Start with CSV Settings** action or the CLI:
 
 ```powershell
-ssmt project create SOURCE PROJECT `
+ssmt-cli project create SOURCE PROJECT `
   --patch-id example.translation `
   --patch-name "Example Translation" `
   --csv-schema custom-csv-schema.json
@@ -67,8 +67,8 @@ ASCII text in named text columns as advisory coverage gaps. Instead of hand-auth
 warnings, ask for a reviewable draft:
 
 ```powershell
-ssmt extract MOD_DIRECTORY --suggest-csv-schema draft.csv.json
-ssmt extract MOD_DIRECTORY --suggest-csv-schema draft.csv.json --merge-into custom-csv-schema.json
+ssmt-cli extract MOD_DIRECTORY --suggest-csv-schema draft.csv.json
+ssmt-cli extract MOD_DIRECTORY --suggest-csv-schema draft.csv.json --merge-into custom-csv-schema.json
 ```
 
 For each gap finding, SSMT infers one identity column — a header named `id`

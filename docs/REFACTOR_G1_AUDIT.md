@@ -1,6 +1,6 @@
 # G1 structural refactor evidence
 
-Checkpoint: 2026-10-22, baseline main `a1d32c6`. Pending owner review and merge.
+Checkpoint: 2026-10-22, baseline main `a1d32c6`. Merged as PR #11 (2026-10-23, `33f6b32`).
 This implements G1 of BridgeForge's [cross-repository refactor plan](https://github.com/Exxec/Project-BridgeForge/blob/main/docs/REFACTOR_PLAN_2026-10.md).
 
 ## Responsibilities

@@ -1,8 +1,8 @@
 # Simple user flow and file model
 
-Status: target design with several P1 slices implemented on 2026-09-10. The
-authoritative implemented/pending checklist is [the roadmap](../ROADMAP.md); the
-acceptance criteria below intentionally include unfinished work.
+Status: target design; all its P1 slices are implemented. The authoritative
+implemented/pending checklist is [the roadmap](../ROADMAP.md), which also lists
+the open acceptance gates.
 
 ## Intended outcome
 

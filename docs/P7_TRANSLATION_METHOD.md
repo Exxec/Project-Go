@@ -25,5 +25,5 @@ apply or normal project import/build. Ambiguous prefill remains unresolved.
 `ssmt translate apply DISPOSABLE_WORKING_COPY --document response.json --in-place`
 explicitly changes that selected copy. Never select upstream/original material.
 On Windows keep the installed batch and PowerShell helper together. Native Auto
-CJK input argv and interactive GUI acceptance limitations are recorded in
-[P7_IMPLEMENTATION_STATUS.md](P7_IMPLEMENTATION_STATUS.md).
+takes CJK arguments since P8 (2026-10-08); GUI chooser and Explorer drop
+acceptance is open, see [GUI_WORKFLOW_ENHANCEMENTS.md](GUI_WORKFLOW_ENHANCEMENTS.md).
