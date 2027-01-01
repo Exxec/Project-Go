@@ -26,8 +26,8 @@ command-argument verification; a later local run (2026-10-20, see
 [P8 acceptance notes](docs/GUI_WORKFLOW_ENHANCEMENTS.md) for scope and open gates. The existing
 `v0.7.0` tag has no published GitHub Release; the latest published
 GitHub pre-release is `v0.8.0-rc.3`. `main` carries the automation work below
-on top of it and still identifies itself as `0.8.0-rc.3` until the owner decides
-on the next candidate. See [new-work review and release gates](docs/NEW_WORK_RELEASE_REVIEW.md).
+on top of it and identifies itself as `0.8.0-rc.4` (owner, 2027-01-01), which is
+neither tagged nor published. See [new-work review and release gates](docs/NEW_WORK_RELEASE_REVIEW.md).
 The release candidate adds readable naming, immutable source identity, explicit
 legacy adoption and same-id lineage choices with source-content checks. Manual
 GUI/file-picker and candidate-specific game acceptance remain separate gates.
