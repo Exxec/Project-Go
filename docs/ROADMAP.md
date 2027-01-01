@@ -842,7 +842,7 @@ directions remain proposed. `AGENTS.md` and the
    candidate audit, including a `zgrstuff.csv`-shaped file and `translate bytecode-audit` on its jars. Record how many units
    policy approval took and how many went to review: that ratio is the measure of the automation's worth.
 4. **Owner GUI pass** (*deferred 2026-11-22; `0.8.0-rc.4` is cut after the owner's live session of that day, not now*) over the 15 checklist rows using the screenshots `guiChecklist` produces, then mark them; then decide
-   rc.4 (or 0.8.0 final), since `main` now carries 20+ feature commits beyond `v0.8.0-rc.3`.
+   on 0.8.0 final. The source is numbered `0.8.0-rc.4` since 2027-01-01 (owner); it is not tagged or published.
 5. **Close P8.10** (JSON key labels vs identifiers) together with BridgeForge, using `bare_json_keys` in `unit-roles.json`.
 
 ### Long term: what Project Go should become
