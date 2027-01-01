@@ -91,7 +91,7 @@ or `mod_info.json` through the same bounded input preparation service.
 For a ZIP it creates a clearly named AI request beside the ZIP. Save the completed
 response beside the same input; its JSON filename does not matter. Dropping the
 input again identifies the response by its embedded project identity and creates
-one `<mod-id>.english` folder when the translation is complete.
+one `<mod name> - English` folder when the translation is complete.
 
 Auto keeps its project and extracted ZIP internally. See [AUTO_GUIDE.md](AUTO_GUIDE.md)
 for the exact handoff filename and safety limits.
@@ -139,8 +139,8 @@ The CLI distribution requires JDK 25. Build it and inspect its commands with:
 ```
 
 See [USER_GUIDE.md](USER_GUIDE.md) for the full Advanced interface and CLI
-command reference. See [docs/ROADMAP.md](docs/ROADMAP.md) for known limitations,
-including legacy adoption, shared internal roots, and live-game validation.
+command reference. See [docs/ROADMAP.md](docs/ROADMAP.md) for what is still
+open, such as the owner's GUI review and live-game validation.
 
 ## Safe routine
 

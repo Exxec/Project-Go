@@ -48,8 +48,8 @@ require a separately installed JDK.
 
 This builds and headlessly smoke-tests the application image, then writes a
 self-contained Windows x64 ZIP and adjacent SHA-256 file under
-`build/development`. The ZIP includes `USER_GUIDE.md`, security guidance, and
-the compatibility matrix. It is unsigned and intended for real-world
+`build/development`. The ZIP includes the guides and other documents at
+the repository root, the licence, and `docs/`. It is unsigned and intended for real-world
 development testing before installer/signing acceptance.
 
 Generated translated copies—and any explicit pristine backup produced by the

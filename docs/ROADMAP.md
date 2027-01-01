@@ -32,8 +32,7 @@ Deferred until Project Go is finalized or much more polished (nothing is deleted
   P8.11) and the choice of the next release;
 - live AI-provider tests (G3.4 stays `NOT_TESTED` against a live endpoint).
 
-Releases: `0.8.0-rc.4` is to be cut after the owner's live session of 2026-11-22, not before it. Nothing is tagged or
-released by this note.
+Releases: the source is numbered `0.8.0-rc.4` since 2027-01-01 (owner); it is neither tagged nor released.
 
 ## Pre-implementation review checkpoint — 2026-09-10
 
@@ -591,7 +590,7 @@ rights, exact-release and publication gates remain unchanged.
 
 ## Sister repository interoperability (proposed 2026-09-27)
 
-Design and acceptance gates: [SISTER_REPO_INTEROPERABILITY_DESIGN.md](SISTER_REPO_INTEROPERABILITY_DESIGN.md). These are future work, separate from the open P1-P6 validation gates.
+Design and acceptance gates: [SISTER_REPO_INTEROPERABILITY_DESIGN.md](SISTER_REPO_INTEROPERABILITY_DESIGN.md). Both are built (checkpoint below; H3); acceptance on a real published release is open, separate from the open P1-P6 validation gates.
 
 1. [ ] Export a versioned localization coverage manifest for BridgeForge with exact source hash, file-level coverage/skip reasons, and partial-integrity status; use neutral fixtures and never infer complete coverage from absent entries.
 2. [ ] Map existing release checks to a source-to-published-asset evidence contract; add only missing fields and keep packaged native, live, rights, and publication gates separate.
@@ -841,7 +840,7 @@ directions remain proposed. `AGENTS.md` and the
 3. **One real translation end to end with the new rules**: a Chinese mod through roles, glossary, policy approval and the
    candidate audit, including a `zgrstuff.csv`-shaped file and `translate bytecode-audit` on its jars. Record how many units
    policy approval took and how many went to review: that ratio is the measure of the automation's worth.
-4. **Owner GUI pass** (*deferred 2026-11-22; `0.8.0-rc.4` is cut after the owner's live session of that day, not now*) over the 15 checklist rows using the screenshots `guiChecklist` produces, then mark them; then decide
+4. **Owner GUI pass** (*deferred 2026-11-22*) over the 15 checklist rows using the screenshots `guiChecklist` produces, then mark them; then decide
    on 0.8.0 final. The source is numbered `0.8.0-rc.4` since 2027-01-01 (owner); it is not tagged or published.
 5. **Close P8.10** (JSON key labels vs identifiers) together with BridgeForge, using `bare_json_keys` in `unit-roles.json`.
 
@@ -880,7 +879,7 @@ Tests: `TranslationCheckServiceTest`, `CheckTranslationsCommandTest`.
 ## P9 — genome track: export and carry a gene's strings (BridgeForge 94.G2, 94.G4; approved 2026-11-17)
 
 Status: approved by the owner 2026-11-17 ("all approved"). P9.1 (pin the gene contract; export a gene's strings) is done
-(PRs #15-#18); P9.2 (carry and report) has its read-only report built (PRs #19, #20; slices 1 and 2 below), and the exit
+(PRs #15-#18); P9.2 (carry and report) has its read-only report built (PRs #19 to #21; slices below), and the exit
 criterion stays open. This is Project Go's portion of
 BridgeForge's genome track. Source: BridgeForge ROADMAP-3 item 94 and
 [docs/FEATURE_GENOME_ROADMAP.md](https://github.com/Exxec/Project-BridgeForge/blob/main/docs/FEATURE_GENOME_ROADMAP.md),

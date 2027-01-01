@@ -117,6 +117,6 @@ Current-reference note (2026-10-05): CSV source/output preserves UTF-8/BOM or
 GB18030 encoding; Java and JSON span application preserve input line endings.
 New CJK GUI/Auto/CLI projects persist the shared-method snapshot. Older persisted
 projects and non-CJK/assessment extraction retain referenced compatibility paths.
-The Windows CLI uses a packaged UTF-8 argument-file helper. See the status report
-for the native Auto CJK argv limitation; the older historical counts above are
-not current claims about the changed working copies.
+The Windows CLI uses a packaged UTF-8 argument-file helper. Native Auto takes
+CJK arguments since P8 (2026-10-08). The older historical counts above are not
+current claims about the changed working copies.

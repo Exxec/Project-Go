@@ -72,11 +72,12 @@ Picocli argument file, preserving CJK source/output paths on this JDK. Windows
 PowerShell is required. `:ssmt-cli:verifyWindowsLauncher` verifies the installed
 launcher as part of `check`; keep the helper beside the batch file.
 
-Raw `java.exe` and native Auto executable arguments can still undergo ANSI
-conversion before Java receives them on this Windows installation. Direct Java
-is therefore not a verified CJK-path workaround. Do not repair a path after it
-has become question marks. Native Auto CJK input drop and interactive GUI chooser
-acceptance remain review items; see `docs/P7_IMPLEMENTATION_STATUS.md`.
+Raw `java.exe` arguments can still undergo ANSI conversion before Java receives
+them on this Windows installation. Direct Java is therefore not a verified
+CJK-path workaround. Do not repair a path after it has become question marks.
+The packaged native Auto executable takes CJK arguments since P8 (2026-10-08).
+Explorer drop and GUI choosers still need a person's check; see
+`docs/GUI_WORKFLOW_ENHANCEMENTS.md`.
 
 ---
 

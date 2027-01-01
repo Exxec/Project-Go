@@ -21,8 +21,8 @@ The source-safe P7 translation method and P8 workflow enhancements are implement
 on `main`. Implementation commit `55bf2f8` passed Windows and Ubuntu
 [CI run 37876311841](https://github.com/Exxec/Project-Go/actions/runs/37876311841).
 Local validation then passed 610 tests and packaged native Auto Unicode
-command-argument verification; a later local run (2026-10-20, see
-[MAINTENANCE.md](MAINTENANCE.md)) passed 735 tests with two intentional skips. See [the roadmap](docs/ROADMAP.md) and
+command-argument verification; a later local run (2026-10-22, see
+[the G1 audit](docs/REFACTOR_G1_AUDIT.md)) passed 765 tests with two existing skips. See [the roadmap](docs/ROADMAP.md) and
 [P8 acceptance notes](docs/GUI_WORKFLOW_ENHANCEMENTS.md) for scope and open gates. The existing
 `v0.7.0` tag has no published GitHub Release; the latest published
 GitHub pre-release is `v0.8.0-rc.3`. `main` carries the automation work below
@@ -204,7 +204,7 @@ documentation and checksum, run:
 
 See [USER_GUIDE.md](USER_GUIDE.md) for features, controls, options, and
 real-world testing instructions.
-New users can choose **Open Sample Project** to copy a resettable synthetic
+New users can choose **Try a Practice Project** to copy a resettable synthetic
 fixture into a writable workspace. The **Project Info** tab shows workflow
 progress and the active source, project, output, translation-memory, schema,
 and recovery locations.

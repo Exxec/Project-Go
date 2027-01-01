@@ -8,7 +8,7 @@ the tests and when it is done. An implementer needs this file, `docs/ROADMAP.md`
 
 | Fact | Value |
 |---|---|
-| Version | `0.8.0-rc.4` (`gradle.properties`) |
+| Version | `0.8.0-rc.3` (`gradle.properties`) |
 | Modules | core, scanner, extractor, tm, validation, patcher, ai, gui, project, cli, auto |
 | Tests | 601 `@Test` + 2 parameterized (last documented run 610); Checkstyle, SpotBugs, `-Xlint:all -Werror` |
 | CI | `build.yml` Windows + Ubuntu (`gradlew build`, native smoke, `verifyNativeUnicode`, SBOM, checksums); `release.yml` |
@@ -102,7 +102,7 @@ file, retry with the lenient readers BridgeForge uses for the same formats (raw 
 - Tests: a project with one broken JSON file builds the rest; the broken file is listed; `translate check` exits non-zero until
   acknowledged.
 
-Status: Done 2026-10-18 for UNSUPPORTED_TYPE, UNREADABLE, UNTRANSLATED, REJECTED. PROTECTED_IDENTIFIER stays reserved and is not emitted yet.
+Status: Done 2026-10-18 for UNSUPPORTED_TYPE, UNREADABLE, UNTRANSLATED, REJECTED. PROTECTED_IDENTIFIER followed with G2 the same day.
 
 **G1.4 Leftover classifier.** Every leftover CJK unit after apply gets a reason: `UNSUPPORTED_TYPE` (file kind not covered),
 `UNREADABLE`, `PROTECTED_IDENTIFIER` (G2), `UNTRANSLATED` (no translation supplied), `REJECTED` (validator failure). Output in
@@ -186,9 +186,9 @@ PACKAGE_IDENTITY and STATIC_VALIDATION gates in the assurance ledger.
 
 Status: Done 2026-10-18 as `assurance --candidate DIR --import-run RECORD --ledger-out LEDGER` (not an `import-run` subcommand).
 Reads BridgeForge's real R1 record (`manifest_id`, `manifest`, `evidence.status` and `evidence.milestones`, `triage`, `jvm_crashes`,
-`core_baseline_sha256`), checked against a record BridgeForge's own `write_run_record` wrote for a synthetic tree. Open: the record
-has no Java version and no process exit code, which Project Go's runtime capture requires, so every gate stays `NOT_TESTED` with
-that reason until BridgeForge writes `manifest.java_version` and `process_exit_code`; SAVE_RELOAD needs reload evidence the
+`core_baseline_sha256`), checked against a record BridgeForge's own `write_run_record` wrote for a synthetic tree. Update
+2026-11-22: BridgeForge now writes `manifest.java_version` and `process_exit_code`, which Project Go's runtime capture requires;
+what is left is one live run of the exact candidate bytes with its exit recorded. SAVE_RELOAD needs reload evidence the
 milestones do not provide.
 
 **G4.2 Boot, campaign and save/reload from BridgeForge.** `assurance import-run <BridgeForge run record>`: read a BridgeForge

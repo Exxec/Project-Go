@@ -341,11 +341,12 @@ Translations expose typed provenance. Deterministic preference order is:
 HUMAN_EDITED
 AUTHOR_LOCALIZATION
 MANUAL_IMPORT
-AI_TRANSLATED
+AI_TRANSLATED, ARGOS_TRANSLATED, TRANSLATE_LOCALLY, POLICY_APPROVED (equal)
 FUZZY_MATCH
 ```
 
-SQLite schema v2 stores provenance. Version-1 catalogs migrate in place with
+Provenance is stored since SQLite schema v2; the current schema is v3, which adds
+generation metadata. Version-1 catalogs migrate in place with
 `MANUAL_IMPORT` as the deterministic legacy value. Automatic upserts accept
 equal or higher confidence and reject lower-confidence replacement.
 

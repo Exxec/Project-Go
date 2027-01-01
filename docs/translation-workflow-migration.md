@@ -12,18 +12,18 @@ pre-redesign snapshot is unchanged.
 - `TranslationWorkflow.loadMod` discovers saved work before creating anything and
   calls `LocalizationProjectService.refresh()` on every load, regardless of the
   mod version. There is no second reconciliation implementation.
-- Workspaces default to `%USERPROFILE%/.project-go/workspaces` on Windows (the
-  corresponding user-home directory elsewhere). `projectgo.workspace` or the
+- Workspaces default to `%LOCALAPPDATA%\Project Go\workspaces` on Windows
+  (`.project-go/workspaces` in the user home elsewhere). `projectgo.workspace` or the
   CLI's `--workspace` can override this location for isolated testing.
 - One workspace per source mod ID and English target is stored under a hashed
   directory. Renaming the mod folder or upgrading Project-Go does not change that
   identity. The simple path currently targets English; the existing advanced
   interchange supports other languages.
 - On first load, existing `.ssmt.json` projects in sibling `Project Go - ...`
-  directories are discovered and copied into the owned workspace. Originals are
-  not modified. Multiple matching legacy projects fail visibly rather than
-  selecting one arbitrarily; projects in arbitrary unrelated directories are
-  still available through the existing Advanced workflow.
+  directories are listed. The one you choose (GUI dialog, or CLI
+  `--adopt-legacy FILE`) is copied into the owned workspace; `--start-fresh`
+  ignores them. Originals are not modified. Projects in arbitrary unrelated
+  directories are still available through the existing Advanced workflow.
 - The active project stays compatible with the portable project schema. An
   additional `workspace` object records workspace version, source association,
   language, review findings, and lightweight history in the same JSON document.

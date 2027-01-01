@@ -80,8 +80,9 @@ The Java system property `-Dssmt.catalog=<path>` is also supported.
 
 Auto can adopt a `project-go-catalog.db` found in its current internal workspace
 when the master library does not yet exist. It does not search former sibling
-`Project Go - ...` workspaces; legacy discovery and adoption remain roadmap
-work, and old folders are left untouched.
+`Project Go - ...` workspaces. To adopt one, open the mod in the main program or
+use `ssmt-cli translation load MOD --adopt-legacy FILE`. Old folders are left
+untouched.
 
 No generated file is written inside the source mod. Move or copy only the
 translated copy into Starsector's `mods` directory and disable the original mod

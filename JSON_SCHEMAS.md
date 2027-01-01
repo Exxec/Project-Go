@@ -56,10 +56,10 @@ overlap. Opt-in `.ship` paths outside `data/hulls/` remain allowed, so a
 mod's hull-like files in other directories can still be covered with
 explicit pointers.
 
-Use the GUI's **Create with JSON Schema** action or the CLI:
+Use the GUI's **Start with JSON Settings** action or the CLI:
 
 ```powershell
-ssmt project create SOURCE PROJECT `
+ssmt-cli project create SOURCE PROJECT `
   --patch-id example.translation `
   --patch-name "Example Translation" `
   --json-schema custom-schema.json
