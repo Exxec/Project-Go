@@ -62,7 +62,9 @@ Direction (details: `docs/ROADMAP.md`, `docs/AUTOMATION_PLAN.md`):
 
 Continue through the planned order without asking after each step. Ask the owner only for a decision that changes what is
 written to a user's mod, what is sent off the machine, what counts as approval or evidence, or anything irreversible or
-outward-facing (tagging, publishing, pushing). Report in plain language: what was found, the evidence, what changed, what is
+outward-facing (tagging, publishing a release). Pushing a branch, opening a pull request and merging it once every check is
+green need no question (owner 2026-12-29: "approved for permissions like merging/submitting PRs etc for all the repos"); tell
+them each time. Report in plain language: what was found, the evidence, what changed, what is
 still `NOT_TESTED`.
 
 ## 6. Sister projects
