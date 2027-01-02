@@ -24,10 +24,10 @@ Local validation then passed 610 tests and packaged native Auto Unicode
 command-argument verification; a later local run (2026-10-22, see
 [the G1 audit](docs/REFACTOR_G1_AUDIT.md)) passed 765 tests with two existing skips. See [the roadmap](docs/ROADMAP.md) and
 [P8 acceptance notes](docs/GUI_WORKFLOW_ENHANCEMENTS.md) for scope and open gates. The existing
-`v0.7.0` tag has no published GitHub Release; the latest published
-GitHub pre-release is `v0.8.0-rc.3`. `main` carries the automation work below
-on top of it and identifies itself as `0.8.0-rc.4` (owner, 2027-01-01), which is
-neither tagged nor published. See [new-work review and release gates](docs/NEW_WORK_RELEASE_REVIEW.md).
+`v0.7.0` tag has no published GitHub Release; the latest releases are on
+the [releases page](https://github.com/Exxec/Project-Go/releases). This source is
+`0.8.0-rc.4`, which adds the automation work below to `0.8.0-rc.3`; see its
+[release notes](docs/RELEASE_0.8.0_RC4.md) and [new-work review and release gates](docs/NEW_WORK_RELEASE_REVIEW.md).
 The release candidate adds readable naming, immutable source identity, explicit
 legacy adoption and same-id lineage choices with source-content checks. Manual
 GUI/file-picker and candidate-specific game acceptance remain separate gates.

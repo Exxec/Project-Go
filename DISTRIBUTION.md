@@ -3,7 +3,7 @@
 `Last updated: 2026-09-11 (normal single-copy and Advanced output distinction)`
 
 Project Go release versioning is controlled by `ssmtVersion` in `gradle.properties`
-(currently `0.8.0-rc.4`, not tagged). The release build includes PNG and Windows ICO
+(currently `0.8.0-rc.4`). The release build includes PNG and Windows ICO
 application assets and uses the JDK 25 `jpackage` tool without an
 additional packaging plugin.
 
@@ -11,8 +11,8 @@ Development JAR metadata and archive names retain the prerelease suffix. Native
 `jpackage` metadata uses its required numeric projection (`0.8.0`); this is a
 container-format constraint, not evidence of a release or tag.
 
-The version property alone is not release evidence. `main` currently contains
-post-tag development changes beyond the `v0.8.0-rc.3` pre-release (`v0.7.0` has
+The version property alone is not release evidence. `main` can contain
+changes made after the newest tag (`v0.7.0` has
 no published GitHub Release); do not describe an arbitrary build from `main` as
 a tagged release.
 
