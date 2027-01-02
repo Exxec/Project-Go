@@ -8,7 +8,7 @@ the tests and when it is done. An implementer needs this file, `docs/ROADMAP.md`
 
 | Fact | Value |
 |---|---|
-| Version | `0.8.0-rc.4` (`gradle.properties`) |
+| Version | `0.8.0` (`gradle.properties`) |
 | Modules | core, scanner, extractor, tm, validation, patcher, ai, gui, project, cli, auto |
 | Tests | 601 `@Test` + 2 parameterized (last documented run 610); Checkstyle, SpotBugs, `-Xlint:all -Werror` |
 | CI | `build.yml` Windows + Ubuntu (`gradlew build`, native smoke, `verifyNativeUnicode`, SBOM, checksums); `release.yml` |
