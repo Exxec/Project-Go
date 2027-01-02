@@ -32,7 +32,7 @@ Deferred until Project Go is finalized or much more polished (nothing is deleted
   P8.11) and the choice of the next release;
 - live AI-provider tests (G3.4 stays `NOT_TESTED` against a live endpoint).
 
-Releases: the source is numbered `0.8.0-rc.4` since 2027-01-01 (owner); it is neither tagged nor released.
+Releases: the source is numbered `0.8.0` since 2027-01-01: the owner chose a full release over `0.8.0-rc.4`, which was never tagged.
 
 ## Pre-implementation review checkpoint — 2026-09-10
 
@@ -841,7 +841,7 @@ directions remain proposed. `AGENTS.md` and the
    candidate audit, including a `zgrstuff.csv`-shaped file and `translate bytecode-audit` on its jars. Record how many units
    policy approval took and how many went to review: that ratio is the measure of the automation's worth.
 4. **Owner GUI pass** (*deferred 2026-11-22*) over the 15 checklist rows using the screenshots `guiChecklist` produces, then mark them; then decide
-   on 0.8.0 final. The source is numbered `0.8.0-rc.4` since 2027-01-01 (owner); it is not tagged or published.
+   on 0.8.0 final. The source is numbered `0.8.0` since 2027-01-01, for a full release on the owner's word.
 5. **Close P8.10** (JSON key labels vs identifiers) together with BridgeForge, using `bare_json_keys` in `unit-roles.json`.
 
 ### Long term: what Project Go should become
